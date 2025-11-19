@@ -1,0 +1,16 @@
+<!doctype html><html><head><title>Typing</title><link rel="stylesheet" href="/static/style.css"></head><body>
+<h2>Typing Test</h2>
+<p id="sample">The quick brown fox jumps over the lazy dog.</p>
+<textarea id="box" rows=6 cols=80></textarea><br>
+<button id="start">Start</button><button id="submit" disabled>Submit</button>
+<pre id="out"></pre>
+<script>
+let start=0;
+document.getElementById('start').onclick = function(){ document.getElementById('box').value=''; start=Date.now(); document.getElementById('submit').disabled=false; }
+document.getElementById('submit').onclick = async function(){
+  const text = document.getElementById('box').value; const elapsed=(Date.now()-start)/1000;
+  const res = await fetch('/api/typing_eval',{method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({text, time:elapsed})});
+  const j = await res.json(); document.getElementById('out').innerText = JSON.stringify(j,null,2);
+}
+</script>
+</body></html>

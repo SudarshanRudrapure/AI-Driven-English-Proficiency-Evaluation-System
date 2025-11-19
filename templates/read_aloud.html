@@ -1,0 +1,23 @@
+<!doctype html>
+<html><head><title>Read Aloud</title><link rel="stylesheet" href="/static/style.css"></head><body>
+  <h2>Read Aloud</h2>
+  <p id="para">Technology changes lives rapidly. Read the paragraph aloud and upload recording.</p>
+  <input type="file" id="afile" accept="audio/*">
+  <button id="upl">Upload & Transcribe</button>
+  <p id="resp"></p>
+  <script>
+    document.getElementById('upl').onclick = async function(){
+      const f = document.getElementById('afile').files[0];
+      if(!f){ alert('select a file'); return; }
+      const fd = new FormData(); fd.append('file', f);
+      const res = await fetch('/api/upload_audio', {method:'POST', body:fd});
+      const j = await res.json();
+      document.getElementById('resp').innerText = JSON.stringify(j);
+      if(j.transcription){
+        const s = await fetch('/api/score_text', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({text:j.transcription})});
+        const sc = await s.json();
+        document.getElementById('resp').innerText += '\nScore: ' + JSON.stringify(sc);
+      }
+    }
+  </script>
+</body></html>

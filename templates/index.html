@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>SDR English Platform</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+        }
+
+        /* Navbar */
+        .navbar {
+            background: #007bff;
+            padding: 15px 30px;
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .navbar h2 {
+            margin: 0;
+            font-size: 22px;
+        }
+
+        .logout-btn {
+            background: white;
+            color: #007bff;
+            padding: 8px 14px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .logout-btn:hover {
+            background: #e8e8e8;
+        }
+
+        /* Page Container */
+        .container {
+            max-width: 1100px;
+            margin: 40px auto;
+            padding: 10px;
+        }
+
+        .title {
+            text-align: center;
+            font-size: 28px;
+            margin-bottom: 25px;
+        }
+
+        /* Cards Layout */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 25px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+            text-align: center;
+            transition: transform 0.25s;
+        }
+
+        .card:hover {
+            transform: translateY(-6px);
+        }
+
+        .card h3 {
+            margin-top: 0;
+            font-size: 20px;
+            margin-bottom: 15px;
+            color: #333;
+        }
+
+        .card p {
+            color: #666;
+            font-size: 14px;
+            margin-bottom: 15px;
+        }
+
+        .card a {
+            display: inline-block;
+            padding: 10px 18px;
+            background: #007bff;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+        }
+
+        .card a:hover {
+            background: #005fcc;
+        }
+    </style>
+
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <div class="navbar">
+        <h2>SDR English Assessment</h2>
+        <a href="/logout" class="logout-btn">Logout</a>
+    </div>
+
+    <!-- DASHBOARD -->
+    <div class="container">
+
+        <div class="title">Select a Task to Begin</div>
+
+        <div class="grid">
+
+            <div class="card">
+                <h3>📢 Read Aloud</h3>
+                <p>Read the given paragraph and get AI scoring.</p>
+                <a href="/readaloud">Start</a>
+            </div>
+
+            <div class="card">
+                <h3>🔁 Repeat Sentence</h3>
+                <p>Listen to a sentence and repeat it clearly.</p>
+                <a href="/repeatsentence">Start</a>
+            </div>
+
+            <div class="card">
+                <h3>🗣️ Summarize GD</h3>
+                <p>Summarize a group discussion in 2–4 sentences.</p>
+                <a href="/summarize">Start</a>
+            </div>
+
+            <div class="card">
+                <h3>⌨️ Typing Test</h3>
+                <p>Test your typing speed and accuracy.</p>
+                <a href="/typing">Start</a>
+            </div>
+
+            <div class="card">
+                <h3>✍️ Grammar Correction</h3>
+                <p>Correct English sentences with AI guidance.</p>
+                <a href="/correct">Start</a>
+            </div>
+
+        </div>
+    </div>
+
+</body>
+</html>

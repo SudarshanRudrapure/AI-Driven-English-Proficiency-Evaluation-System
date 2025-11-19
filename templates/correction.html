@@ -1,0 +1,13 @@
+<!doctype html><html><head><title>Correction</title><link rel="stylesheet" href="/static/style.css"></head><body>
+<h2>Correction</h2>
+<textarea id="txt" rows=8 cols=80></textarea><br>
+<button id="corr">Correct</button>
+<pre id="out"></pre>
+<script>
+document.getElementById('corr').onclick = async function(){
+  const text = document.getElementById('txt').value;
+  const res = await fetch('/api/correct',{method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({text})});
+  const j = await res.json(); document.getElementById('out').innerText = JSON.stringify(j, null, 2);
+}
+</script>
+</body></html>
